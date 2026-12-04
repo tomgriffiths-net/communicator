@@ -1,8 +1,11 @@
 {
-    "id_name": "communicator",
+    "id": "communicator",
     "name": "Communicator Library (Dev)",
-    "version": 10,
+    "version": "1.10.0",
     "author": "tom",
     "description": "",
-    "dependencies": []
+    "dependencies": [],
+    "operatingSystems": [
+        "windows"
+    ]
 }
