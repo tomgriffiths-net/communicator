@@ -5,7 +5,5 @@
     "author": "tom",
     "description": "",
     "dependencies": [],
-    "operatingSystems": [
-        "windows"
-    ]
+    "operatingSystems": []
 }
