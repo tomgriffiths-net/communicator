@@ -485,7 +485,6 @@ class communicator{
             socket_set_option($socket, SOL_SOCKET, SO_SNDTIMEO, $timeoutArray);
         }
 
-        $socketErrorCode = 0;
         $socketErrorString = '';
         return $socket;
     }
