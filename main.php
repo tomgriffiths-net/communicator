@@ -129,7 +129,7 @@ class communicator{
 
         $totalSent = 0;
         while($totalSent < $dataLength){
-            $sent = socket_write($socket, substr($data, $totalSent), 8192);
+            $sent = socket_write($socket, substr($data, $totalSent, 8192), 8192); // Only the next part is copied, copying all that is left each time is slow for large messages
             if(!$sent){
                 echo "Failed to write any bytes to stream\n";
                 return false;
