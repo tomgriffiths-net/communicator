@@ -1,6 +1,6 @@
 {
     "id": "communicator",
-    "version": "1.10.1",
+    "version": "1.10.2",
     "author": "tom",
     "name": "Communicator Library (Dev)",
     "dependencies": [],
@@ -8,5 +8,5 @@
     "minPhpVersion": "8.3.0",
     "operatingSystems": [],
     "architectures": [],
-    "description": "Fixed slowness with large messages"
+    "description": ""
 }

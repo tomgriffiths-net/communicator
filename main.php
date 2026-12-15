@@ -280,9 +280,11 @@ class communicator{
         $total = 0;
         $lastStatus = microtime(true);
 
-        while(!feof($file)){
-            $chunk = fread($file, $chunkSize);
-            if(!is_string($chunk)){
+        // Counted in bytes rather than read until feof(), which is only true after a read finds nothing: for a file of a whole number of
+        // chunks that sent an extra empty chunk, which the receiver doesn't expect as it already has the whole file.
+        while($total < $size){
+            $chunk = fread($file, min($chunkSize, $size - $total));
+            if(!is_string($chunk) || $chunk === ""){
                 mklog(2, "Failed to read chunk");
                 @fclose($file);
                 return false;
@@ -296,8 +298,8 @@ class communicator{
                 return false;
             }
 
+            $total += $currentChunkSize;
             if($showProgress){
-                $total += $currentChunkSize;
                 if(microtime(true) - $lastStatus > 0.1){
                     echo files::progressTracker($size, $total);
                     $lastStatus = microtime(true);
